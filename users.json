@@ -1,0 +1,12 @@
+﻿[
+  {
+    "Username": "admin",
+    "Password": "adminpass",
+    "IsEncrypted": false
+  },
+  {
+    "Username": "testuser",
+    "Password": "testpass",
+    "IsEncrypted": false
+  }
+]

@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SecureWebApi</name>
+    </assembly>
+    <members>
+        <member name="T:TestController">
+            <summary>
+            テスト用APIコントローラ
+            </summary>
+        </member>
+        <member name="M:TestController.Get">
+            <summary>
+            ベーシック認証のテスト用エンドポイント
+            </summary>
+            <returns>認証成功メッセージ</returns>
+        </member>
+        <member name="T:UserController">
+            <summary>
+            ユーザー管理用APIコントローラ
+            </summary>
+        </member>
+        <member name="M:UserController.#ctor(UserStore)">
+            <summary>
+            UserControllerの新しいインスタンスを初期化します。
+            </summary>
+            <param name="userStore">ユーザー情報ストア</param>
+        </member>
+        <member name="M:UserController.Register(UserController.RegisterRequest)">
+            <summary>
+            新規ユーザーを登録します。
+            </summary>
+            <param name="request">ユーザー名とパスワード</param>
+            <returns>登録結果</returns>
+        </member>
+        <member name="T:UserController.RegisterRequest">
+            <summary>
+            ユーザー登録リクエスト
+            </summary>
+        </member>
+        <member name="P:UserController.RegisterRequest.Username">
+            <summary>ユーザー名</summary>
+        </member>
+        <member name="P:UserController.RegisterRequest.Password">
+            <summary>パスワード</summary>
+        </member>
+        <member name="T:Program">
+            <summary>
+            WebAPIアプリケーションのエントリポイント
+            </summary>
+        </member>
+        <member name="M:Program.Main(System.String[])">
+            <summary>
+            アプリケーションのメインエントリポイント
+            </summary>
+            <param name="args">コマンドライン引数</param>
+        </member>
+        <member name="T:SecureWebAPI">
+            <summary>
+            WebAPIのセットアップと起動処理を担当するクラス
+            </summary>
+        </member>
+        <member name="M:SecureWebAPI.Run(System.String[])">
+            <summary>
+            WebAPIのセットアップと起動
+            </summary>
+            <param name="args">コマンドライン引数</param>
+        </member>
+        <member name="M:SecureWebAPI.IsRunningInVisualStudio">
+            <summary>
+            Visual Studioから実行されているか判定します。
+            </summary>
+            <returns>Visual Studioから実行されていればtrue</returns>
+        </member>
+        <member name="M:SecureWebAPI.GetParentProcess">
+            <summary>
+            親プロセスを取得します。
+            </summary>
+        </member>
+        <member name="T:UserStore">
+            <summary>
+            ユーザー情報のストア。暗号化状態を判別し、未暗号化データは起動時に暗号化して保存します。
+            users.jsonが存在しない場合はデフォルトユーザーでファイルを生成します。
+            </summary>
+        </member>
+        <member name="T:UserStore.User">
+            <summary>
+            ユーザー情報（暗号化状態を含む）
+            </summary>
+        </member>
+        <member name="M:UserStore.User.#ctor(System.String,System.String,System.Boolean)">
+            <summary>
+            ユーザー情報（暗号化状態を含む）
+            </summary>
+        </member>
+        <member name="M:UserStore.#ctor">
+            <summary>
+            UserStoreの新しいインスタンスを初期化し、未暗号化データがあれば暗号化して保存します。
+            users.jsonが存在しない場合はデフォルトユーザーでファイルを生成します。
+            </summary>
+        </member>
+        <member name="M:UserStore.LoadUsersFromFile">
+            <summary>
+            ファイルからユーザーリストを読み込みます。
+            </summary>
+        </member>
+        <member name="M:UserStore.SaveUsersToFile(System.Collections.Generic.List{UserStore.User})">
+            <summary>
+            ユーザーリストをファイルに保存します。
+            </summary>
+        </member>
+        <member name="M:UserStore.LoadUsers">
+            <summary>
+            ユーザー情報を取得します。
+            </summary>
+        </member>
+        <member name="M:UserStore.SaveUsers(System.Collections.Generic.List{UserStore.User})">
+            <summary>
+            ユーザー情報を保存します。
+            </summary>
+        </member>
+        <member name="M:UserStore.Validate(System.String,System.String)">
+            <summary>
+            ユーザー認証を行います。
+            </summary>
+        </member>
+        <member name="M:UserStore.AddUser(System.String,System.String)">
+            <summary>
+            新しいユーザーを追加します（常に暗号化して保存）。
+            </summary>
+        </member>
+    </members>
+</doc>
