@@ -17,7 +17,17 @@ namespace SecureWebApi
         public static void Run(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
+#if false
+            // ここでKestrelの証明書設定を追加
+            builder.WebHost.ConfigureKestrel(options =>
+            {
+                options.ListenAnyIP(5001, listenOptions =>
+                {
+                    // 証明書ファイルとパスワードを指定（例: pfxファイルをプロジェクト直下に配置）
+                    listenOptions.UseHttps("devcert.pfx", "パスワード");
+                });
+            });
+#endif
             builder.Services.AddSingleton<UserStore>();
             builder.Services.AddControllers();
 

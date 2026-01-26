@@ -135,6 +135,11 @@
             users.jsonが存在しない場合はデフォルトユーザーでファイルを生成します。
             </summary>
         </member>
+        <member name="M:SecureWebApi.Services.UserStore.InitializeUserStore">
+            <summary>
+            ユーザーストアの初期化と暗号化処理
+            </summary>
+        </member>
         <member name="M:SecureWebApi.Services.UserStore.LoadUsersFromFile">
             <summary>
             ファイルからユーザーリストを読み込みます。
