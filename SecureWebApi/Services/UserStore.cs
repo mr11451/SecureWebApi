@@ -25,7 +25,14 @@ namespace SecureWebApi.Services
         /// </summary>
         public UserStore()
         {
-            // users.jsonが無ければデフォルトユーザーで生成
+            InitializeUserStore();
+        }
+
+        /// <summary>
+        /// ユーザーストアの初期化と暗号化処理
+        /// </summary>
+        private void InitializeUserStore()
+        {
             if (!File.Exists(FilePath))
             {
                 var defaultUsers = new List<User>
@@ -37,28 +44,17 @@ namespace SecureWebApi.Services
             }
 
             var users = LoadUsersFromFile();
-            bool needsRewrite = false;
-
-            // 未暗号化データがあれば暗号化して書き直す
-            var updatedUsers = new List<User>();
-            foreach (var user in users)
-            {
-                if (!user.IsEncrypted)
-                {
-                    updatedUsers.Add(new User(
+            var updatedUsers = users.Select(user =>
+                user.IsEncrypted
+                    ? user
+                    : new User(
                         CryptoUtil.Encrypt(user.Username),
                         CryptoUtil.Encrypt(user.Password),
                         true
-                    ));
-                    needsRewrite = true;
-                }
-                else
-                {
-                    updatedUsers.Add(user);
-                }
-            }
+                    )
+            ).ToList();
 
-            if (needsRewrite)
+            if (users.Any(u => !u.IsEncrypted))
             {
                 SaveUsersToFile(updatedUsers);
             }
