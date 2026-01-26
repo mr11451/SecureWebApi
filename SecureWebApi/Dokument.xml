@@ -9,11 +9,20 @@
             ベーシック認証を行うミドルウェア。
             リクエストのAuthorizationヘッダーを検証し、認証失敗時は401を返します。
             </summary>
+            <remarks>
+            <see cref="T:SecureWebApi.BasicAuthMiddleware"/> の新しいインスタンスを初期化します。
+            </remarks>
+            <param name="next">次のミドルウェアへのデリゲート</param>
+            <param name="userStore">ユーザー情報ストア</param>
         </member>
         <member name="M:SecureWebApi.BasicAuthMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate,SecureWebApi.Services.UserStore)">
             <summary>
-            <see cref="T:SecureWebApi.BasicAuthMiddleware"/> の新しいインスタンスを初期化します。
+            ベーシック認証を行うミドルウェア。
+            リクエストのAuthorizationヘッダーを検証し、認証失敗時は401を返します。
             </summary>
+            <remarks>
+            <see cref="T:SecureWebApi.BasicAuthMiddleware"/> の新しいインスタンスを初期化します。
+            </remarks>
             <param name="next">次のミドルウェアへのデリゲート</param>
             <param name="userStore">ユーザー情報ストア</param>
         </member>
@@ -45,11 +54,18 @@
             <summary>
             ユーザー管理用APIコントローラ
             </summary>
+            <remarks>
+            UserControllerの新しいインスタンスを初期化します。
+            </remarks>
+            <param name="userStore">ユーザー情報ストア</param>
         </member>
         <member name="M:SecureWebApi.Controllers.UserController.#ctor(SecureWebApi.Services.UserStore)">
             <summary>
-            UserControllerの新しいインスタンスを初期化します。
+            ユーザー管理用APIコントローラ
             </summary>
+            <remarks>
+            UserControllerの新しいインスタンスを初期化します。
+            </remarks>
             <param name="userStore">ユーザー情報ストア</param>
         </member>
         <member name="M:SecureWebApi.Controllers.UserController.Register(SecureWebApi.Controllers.UserController.RegisterRequest)">

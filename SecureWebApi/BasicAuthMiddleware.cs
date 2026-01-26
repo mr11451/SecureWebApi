@@ -8,23 +8,16 @@ namespace SecureWebApi
     /// ベーシック認証を行うミドルウェア。
     /// リクエストのAuthorizationヘッダーを検証し、認証失敗時は401を返します。
     /// </summary>
-    public class BasicAuthMiddleware
+    /// <remarks>
+    /// <see cref="BasicAuthMiddleware"/> の新しいインスタンスを初期化します。
+    /// </remarks>
+    /// <param name="next">次のミドルウェアへのデリゲート</param>
+    /// <param name="userStore">ユーザー情報ストア</param>
+    public class BasicAuthMiddleware(RequestDelegate next, UserStore userStore)
     {
-        private readonly RequestDelegate _next;
-        private readonly UserStore _userStore;
+        private readonly RequestDelegate _next = next;
+        private readonly UserStore _userStore = userStore;
         private const string Realm = "TestWebApi";
-
-        /// <summary>
-        /// <see cref="BasicAuthMiddleware"/> の新しいインスタンスを初期化します。
-        /// </summary>
-        /// <param name="next">次のミドルウェアへのデリゲート</param>
-        /// <param name="userStore">ユーザー情報ストア</param>
-        public BasicAuthMiddleware(RequestDelegate next, UserStore userStore)
-        {
-            // ミドルウェアの次の処理とユーザーストアを保存
-            _next = next;
-            _userStore = userStore;
-        }
 
         /// <summary>
         /// ベーシック認証を検証し、認証成功時は次のミドルウェアへ処理を渡します。
@@ -79,7 +72,7 @@ namespace SecureWebApi
         /// <returns>非同期タスク</returns>
         private static Task Challenge(HttpContext context)
         {
-            context.Response.Headers["WWW-Authenticate"] = $"Basic realm=\"{Realm}\"";
+            context.Response.Headers.WWWAuthenticate = $"Basic realm=\"{Realm}\"";
             context.Response.StatusCode = StatusCodes.Status401Unauthorized;
             return context.Response.WriteAsync("Unauthorized");
         }

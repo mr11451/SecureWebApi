@@ -17,7 +17,7 @@ namespace SecureWebApi.Services
         /// </summary>
         public record User(string Username, string Password, bool IsEncrypted);
 
-        private List<User> _users = new();
+        private List<User> _users = [];
 
         /// <summary>
         /// UserStoreの新しいインスタンスを初期化し、未暗号化データがあれば暗号化して保存します。
@@ -30,8 +30,8 @@ namespace SecureWebApi.Services
             {
                 var defaultUsers = new List<User>
                 {
-                    new User("admin", "adminpass", false),
-                    new User("testuser", "testpass", false)
+                    new("admin", "adminpass", false),
+                    new("testuser", "testpass", false)
                 };
                 SaveUsersToFile(defaultUsers);
             }
@@ -71,9 +71,9 @@ namespace SecureWebApi.Services
         /// </summary>
         private List<User> LoadUsersFromFile()
         {
-            if (!File.Exists(FilePath)) return new List<User>();
+            if (!File.Exists(FilePath)) return [];
             var json = File.ReadAllText(FilePath);
-            return JsonSerializer.Deserialize<List<User>>(json) ?? new List<User>();
+            return JsonSerializer.Deserialize<List<User>>(json) ?? [];
         }
 
         /// <summary>
@@ -92,7 +92,7 @@ namespace SecureWebApi.Services
         {
             lock (_lock)
             {
-                return _users.ToList();
+                return [.. _users];
             }
         }
 
@@ -104,7 +104,7 @@ namespace SecureWebApi.Services
             lock (_lock)
             {
                 SaveUsersToFile(users);
-                _users = users.ToList();
+                _users = [.. users];
             }
         }
 

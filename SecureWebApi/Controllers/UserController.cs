@@ -6,20 +6,15 @@ namespace SecureWebApi.Controllers
     /// <summary>
     /// ユーザー管理用APIコントローラ
     /// </summary>
+    /// <remarks>
+    /// UserControllerの新しいインスタンスを初期化します。
+    /// </remarks>
+    /// <param name="userStore">ユーザー情報ストア</param>
     [ApiController]
     [Route("api/[controller]")]
-    public class UserController : ControllerBase
+    public class UserController(UserStore userStore) : ControllerBase
     {
-        private readonly UserStore _userStore;
-
-        /// <summary>
-        /// UserControllerの新しいインスタンスを初期化します。
-        /// </summary>
-        /// <param name="userStore">ユーザー情報ストア</param>
-        public UserController(UserStore userStore)
-        {
-            _userStore = userStore;
-        }
+        private readonly UserStore _userStore = userStore;
 
         /// <summary>
         /// 新規ユーザーを登録します。
