@@ -1,19 +1,22 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-/// <summary>
-/// テスト用APIコントローラ
-/// </summary>
-[ApiController]
-[Route("api/[controller]")]
-public class TestController : ControllerBase
+namespace SecureWebApi.Controllers
 {
     /// <summary>
-    /// ベーシック認証のテスト用エンドポイント
+    /// テスト用APIコントローラ
     /// </summary>
-    /// <returns>認証成功メッセージ</returns>
-    [HttpGet]
-    public IActionResult Get()
+    [ApiController]
+    [Route("api/[controller]")]
+    public class TestController : ControllerBase
     {
-        return Ok(new { message = "Basic認証成功" });
+        /// <summary>
+        /// ベーシック認証のテスト用エンドポイント
+        /// </summary>
+        /// <returns>認証成功メッセージ</returns>
+        [HttpGet]
+        public IActionResult Get()
+        {
+            return Ok(new { message = "Basic認証成功" });
+        }
     }
 }

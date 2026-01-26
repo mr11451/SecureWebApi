@@ -1,17 +1,17 @@
-﻿using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.Hosting;
-
-/// <summary>
-/// WebAPIアプリケーションのエントリポイント
-/// </summary>
-public class Program
+﻿namespace SecureWebApi
 {
     /// <summary>
-    /// アプリケーションのメインエントリポイント
+    /// WebAPIアプリケーションのエントリポイント
     /// </summary>
-    /// <param name="args">コマンドライン引数</param>
-    public static void Main(string[] args)
+    public class Program
     {
-        SecureWebAPI.Run(args);
+        /// <summary>
+        /// アプリケーションのメインエントリポイント
+        /// </summary>
+        /// <param name="args">コマンドライン引数</param>
+        public static void Main(string[] args)
+        {
+            SecureWebAPI.Run(args);
+        }
     }
 }
